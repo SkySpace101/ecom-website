@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/* Class-based dark mode for Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Meridian theme — 2026-inspired professional palette
+  Light: Cloud Dancer warm off-white + transformative teal + persimmon CTA
+  Dark: deep slate-teal surfaces with soft mineral neutrals
+*/
+:root {
+  --background: #f4f3ef;
+  --foreground: #1c2420;
+  --muted: #e8e6df;
+  --muted-foreground: #5c6760;
+  --card: #fffcf7;
+  --card-foreground: #1c2420;
+  --border: #d5d2c8;
+  --primary: #0f6b63;
+  --primary-foreground: #f4fbf9;
+  --primary-hover: #0b5650;
+  --accent: #e85d3f;
+  --accent-foreground: #fff8f5;
+  --accent-soft: #fce8e2;
+  --ring: #0f6b63;
+  --success: #2f7d4b;
+  --warning: #c4891a;
+  --danger: #c0392b;
+  --hero-from: #0f6b63;
+  --hero-to: #1a3d38;
+  --shadow: 0 10px 30px -12px rgb(28 36 32 / 0.18);
+}
+
+.dark {
+  --background: #0e1614;
+  --foreground: #eef2ef;
+  --muted: #1a2421;
+  --muted-foreground: #a3aea8;
+  --card: #15201c;
+  --card-foreground: #eef2ef;
+  --border: #2a3833;
+  --primary: #3db8ab;
+  --primary-foreground: #062421;
+  --primary-hover: #58c9bd;
+  --accent: #f07a5d;
+  --accent-foreground: #2a100a;
+  --accent-soft: #3a221c;
+  --ring: #3db8ab;
+  --success: #4caf70;
+  --warning: #e0a83a;
+  --danger: #e57368;
+  --hero-from: #123f3a;
+  --hero-to: #0a1513;
+  --shadow: 0 12px 36px -14px rgb(0 0 0 / 0.55);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 28%, transparent);
+}
+
+.container-page {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-page {
+    padding-inline: 1.5rem;
+  }
+}
+
+.card-surface {
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.925rem;
+  font-weight: 600;
+  transition: background-color 150ms ease, color 150ms ease, transform 120ms ease,
+    opacity 150ms ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.btn-accent:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--muted);
+}
+
+.input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  padding: 0.7rem 0.9rem;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 25%, transparent);
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
